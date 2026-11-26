@@ -1,6 +1,6 @@
 # uieats — handoff
 
-**Status: complete and working end to end. 354 tests green. Phases 0–9 done.**
+**Status: complete and working end to end. 565 tests green (6 live tests skipped). Phases 0–9 done.**
 
 Read `README.md` for what the app is and how the safety model works, then
 `ops/README.md` for running it. This file is only what a next session needs that
@@ -8,7 +8,7 @@ those two do not say.
 
 ```bash
 bun install
-bun run test          # 354 tests, ~1s
+bun run test          # 565 tests, ~3s
 bun run check         # 0 errors
 bun run lint
 bun run build && node build/index.js     # verified: serves
