@@ -69,7 +69,10 @@ export function findMatch(
 	negativePrefixes: string | null = null
 ): string | null {
 	const vetoes = negativePrefixes ? negativePrefixes.split('|').filter(Boolean) : [];
-	const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	// A space in a multi-word alias stands for any run of whitespace or hyphens:
+	// labels write "PINE-NUTS", "PINE&nbsp;NUTS" (decoded to U+00A0) and doubled
+	// spaces, and a literal space missed all three.
+	const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ +/g, '[\\s-]+');
 	// Bound on non-letter explicitly rather than \b, and allow a plural suffix:
 	// aliases are stored singular ("peanut") while labels say "Peanuts".
 	const re = new RegExp(`(?<![a-z])${escaped}(?:es|s)?(?![a-z])`, 'gi');
